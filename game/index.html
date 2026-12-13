@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Maze — The Listening Labyrinth</title>
+<meta name="description" content="Echo Maze: carry a lantern through a listening labyrinth, gather the echo shards to open the gate, chart the map as you go, and stay ahead of the hush wisps.">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0d20; }
+  body { display: grid; place-items: center; font-family: Georgia, 'Times New Roman', serif; }
+  #stage { position: relative; }
+  #game { display: block; border-radius: 10px; box-shadow: 0 18px 60px rgba(0,0,0,.65), 0 0 0 1px #2c3468; touch-action: none; cursor: pointer; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" tabindex="0"
+    aria-label="Echo Maze: move with the arrow keys or WASD, or click a corridor to walk there. Gather every echo shard to open the gate, press Space to ping for the way, and avoid the hush wisps."></canvas>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
